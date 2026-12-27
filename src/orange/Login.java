@@ -1,8 +1,9 @@
 package orange;
 
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.*;
+
+import utils.Browser;
 
 public class Login {
 	public static WebDriver driver;
@@ -11,17 +12,15 @@ public class Login {
 	@BeforeClass
 	public static void beforeClass() {
 		System.out.println("Before class");
-		driver = new ChromeDriver();
+		driver = Browser.start();
 		
 	}
 	
 	@BeforeMethod
 	public static void beforeMethod() {
 		System.out.println("Before method");
-		driver.manage().window().maximize();
-		
-		//
-		driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+		driver.get(Browser.address("/auth/login",
+				"https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"));
 	}
 	
 	
@@ -54,7 +53,7 @@ public class Login {
 	@AfterClass
 	public static void afterClass() {
 		System.out.println("after class");
-		driver.close();
+		driver.quit();
 	}
 	
    

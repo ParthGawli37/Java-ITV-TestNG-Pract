@@ -5,20 +5,21 @@ import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.*;
 
-import utils.DataProviderUtils;
+import utils.Browser;
 
 public class AppLogin {
 	
 	private static WebDriver driver;
 	@BeforeMethod()
 	public static void setup() {
-		driver = new ChromeDriver();
-		driver.manage().window().maximize();
-		driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+		driver = Browser.start();
+		driver.get(Browser.address("/auth/login",
+				"https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"));
 		
 	}
 
@@ -28,29 +29,18 @@ public class AppLogin {
 		WebElement edtUsername = driver.findElement(By.name("username"));
 		WebElement edtPassword = driver.findElement(By.name("password"));
 		WebElement btnLogin = driver.findElement(By.cssSelector("[type='submit']"));
-		System.out.println(uid);
-		System.out.println(pwd);
 		edtUsername.sendKeys(uid);
 		edtPassword.sendKeys(pwd);
 		btnLogin.click();
+		
+		new WebDriverWait(driver, Duration.ofSeconds(20)).until(ExpectedConditions.urlContains("/dashboard/"));
+		Assert.assertTrue(driver.findElement(By.xpath("//h6[text()='Dashboard']")).isDisplayed());
 	}
 	
-	
-//	@Test(enabled=false,dataProvider = "loginData",dataProviderClass = DataProviderUtils.class,timeOut=1000)
-//	public static void login(String uid, String pwd) {
-//		WebElement edtUsername = driver.findElement(By.name("username"));
-//		WebElement edtPassword = driver.findElement(By.name("password"));
-//		WebElement btnLogin = driver.findElement(By.cssSelector("[type='submit']"));
-//		System.out.println(uid);
-//		System.out.println(pwd);
-//		edtUsername.sendKeys(uid);
-//		edtPassword.sendKeys(pwd);
-//		btnLogin.click();
-//	}
-	
-	
-	@AfterMethod()
+	@AfterMethod(alwaysRun = true)
 	public static void tearDown() {
-//		driver.quit();
+		if(driver != null) {
+			driver.quit();
+		}
 	}
 }
