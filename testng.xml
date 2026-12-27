@@ -15,6 +15,9 @@
   </groups> -->
       <classes>
         <class name="district.DistrictTest"/>
+        <class name="orange.AppLogin"/>
+        <class name="orange.Login"/>
+        <class name="orange.Generic"/>
        </classes> 
   </test> <!-- Test -->
 </suite> <!-- Suite -->
